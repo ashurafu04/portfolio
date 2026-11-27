@@ -12,6 +12,17 @@ export const PROFILES = {
   linkedin: "https://www.linkedin.com/in/achraf-malki/",
 };
 
+// Public professional location, also stated in the localized hero biography.
+export const WORK_LOCATION = {
+  "@type": "Place",
+  name: "Rabat",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Rabat",
+    addressCountry: "MA",
+  },
+};
+
 export const KNOWS_ABOUT = [
   "Enterprise AI Orchestration",
   "Hybrid Headless Commerce",
@@ -23,6 +34,10 @@ export const KNOWS_ABOUT = [
   "Zero-PII Data Compliance",
   "Odoo",
   "SAP S/4HANA",
+  "Java",
+  "Spring Boot",
+  "FastAPI",
+  "CRM Integration",
   "Next.js",
   "Python",
   "Node.js",
@@ -31,4 +46,4 @@ export const KNOWS_ABOUT = [
 // Bump when page content changes; drives ProfilePage.dateModified and
 // sitemap <lastmod>. Not derived from build time, which would claim a
 // content change on every deploy.
-export const CONTENT_UPDATED = "2026-10-18";
+export const CONTENT_UPDATED = "2026-11-27";

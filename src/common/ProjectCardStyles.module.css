@@ -1,4 +1,5 @@
 .card {
+  scroll-margin-top: 100px;
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -83,7 +84,7 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
-/* 1:1 Circular Mark (QODEEP) */
+/* Circular mark */
 .logoCircle {
   width: clamp(86px, 12vw, 104px);
   height: clamp(86px, 12vw, 104px);
@@ -139,6 +140,28 @@
 /* ── Typography & Description ──────────────────────────────────────────── */
 .card h3 {
   margin-bottom: 10px;
+}
+
+.permalink {
+  color: inherit;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.permalink:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.permalink:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 4px;
+}
+
+.engagement {
+  margin-bottom: 12px;
+  font-size: 14px;
+  line-height: 1.6;
 }
 
 .subtitle {

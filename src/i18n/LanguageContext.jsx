@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useCallback, useMemo, useSyncExternalStore } from "react";
 import { DICTIONARIES, LOCALES, languageFromPath } from "./config";
+import { updateDocumentHead } from "../seo/head";
 
 const LanguageContext = createContext();
 
@@ -36,10 +37,7 @@ export function LanguageProvider({ language: pageLanguage, children }) {
 
   // Keep document metadata in sync after client-side language switches
   useEffect(() => {
-    const { meta } = DICTIONARIES[language];
-    document.documentElement.lang = LOCALES[language].htmlLang;
-    document.title = meta.title;
-    document.querySelector('meta[name="description"]')?.setAttribute("content", meta.description);
+    updateDocumentHead(language, DICTIONARIES[language]);
   }, [language]);
 
   const value = useMemo(

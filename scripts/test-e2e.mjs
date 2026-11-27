@@ -17,6 +17,7 @@ import fr from "../src/i18n/locales/fr.js";
 
 const SITE_URL = "https://achrafmalki.dev";
 const PORTRAIT = "/achraf-malki.png";
+const CASE_IDS = ["magma", "chamiong", "dxc", "previzma", "sgg", "qodeep"];
 const PAGES = [
   { path: "/", lang: "en", dict: en, cv: { file: "cv_eng", name: "Achraf-Malki-CV-EN.pdf" } },
   { path: "/fr/", lang: "fr", dict: fr, cv: { file: "cv_fr", name: "Achraf-Malki-CV-FR.pdf" } },
@@ -83,6 +84,31 @@ async function checkStaticHtml(baseUrl) {
     check(person.image.contentUrl === `${SITE_URL}${PORTRAIT}`, `${tag} Person.image is the canonical portrait`);
     check(profilePage.url === pageUrl && profilePage.inLanguage === lang, `${tag} ProfilePage matches the URL and language`);
     check(profilePage.primaryImageOfPage["@id"] === person.image["@id"], `${tag} ProfilePage.primaryImageOfPage is the portrait`);
+    check(person["@id"] === `${SITE_URL}/#person`, `${tag} both locales share a single person identity`);
+    check(person.givenName === "Achraf" && person.familyName === "Malki", `${tag} identity has explicit name components`);
+    check(
+      person.workLocation.address.addressLocality === "Rabat" && person.workLocation.address.addressCountry === "MA" && html.includes("Rabat"),
+      `${tag} professional location agrees with visible biography`
+    );
+    check(person.description === dict.hero.description, `${tag} identity biography matches the visible locale`);
+    check(!/emsi|student|étudiant|élève-ingénieur|alumniOf|educationalOrganization|\bfounder\b|\bfondateur\b|\bCTO\b/i.test(html), `${tag} HTML and schema preserve professional positioning`);
+    const caseStudies = graph.filter((node) => node["@type"] === "CreativeWork");
+    check(caseStudies.length === CASE_IDS.length, `${tag} only the published cases appear in the graph`);
+    for (const id of CASE_IDS) {
+      const item = caseStudies.find((node) => node.url === `${pageUrl}#${id}`);
+      check(
+        item && item.author["@id"] === person["@id"] && html.includes(`<article id="${id}"`) && html.includes(`href="#${id}"`),
+        `${tag} ${id} has an authored case study and a real permalink target`
+      );
+      check(
+        item?.description.includes(dict.projects.cases[id].role) && item?.temporalCoverage === dict.projects.cases[id].period,
+        `${tag} ${id} includes localized contribution and dates`
+      );
+    }
+    check(
+      person.hasCredential.length === 4 && person.hasCredential.every((credential) => html.includes(`href="${credential.url.replace(/&/g, "&amp;")}"`)),
+      `${tag} structured credentials link to visible issuer verification pages`
+    );
   }
 
   const portrait = await fetch(new URL(PORTRAIT, baseUrl));
@@ -209,6 +235,7 @@ async function checkLanguageSwitch(browser, baseUrl) {
   check(new URL(page.url()).pathname === "/fr/" && new URL(page.url()).hash === "#skills", "[switch] FR link moves to /fr/ and keeps the #section");
   check(await page.evaluate(() => window.__noReload === true), "[switch] language changes without a page reload");
   check(await page.title() === fr.meta.title, "[switch] document title is French");
+  await checkLocalizedHead(page, "/fr/", fr);
   check((await page.textContent("#hero p")).trim() === fr.hero.role, "[switch] page copy is French");
   check(
     (await page.$$eval('#hero a[href$=".pdf"]', (links) => links.map((link) => link.getAttribute("href")))).every((href) => href.includes("/cv_fr-")),
@@ -217,9 +244,71 @@ async function checkLanguageSwitch(browser, baseUrl) {
 
   await page.goBack();
   await page.waitForFunction(() => document.documentElement.lang === "en");
+  await checkLocalizedHead(page, "/", en);
   check((await page.textContent("#hero p")).trim() === en.hero.role, "[switch] browser Back restores English");
   check(errors.length === 0, `[switch] no console errors${errors.length ? `:\n      ${errors.join("\n      ")}` : ""}`);
 
+  await context.close();
+}
+
+async function checkLocalizedHead(page, path, dict) {
+  const head = await page.evaluate(() => ({
+    canonical: document.querySelector('link[rel="canonical"]').href,
+    ogUrl: document.querySelector('meta[property="og:url"]').content,
+    ogTitle: document.querySelector('meta[property="og:title"]').content,
+    ogDescription: document.querySelector('meta[property="og:description"]').content,
+    twitterDescription: document.querySelector('meta[name="twitter:description"]').content,
+    locale: document.querySelector('meta[property="og:locale"]').content,
+    alternate: document.querySelector('meta[property="og:locale:alternate"]').content,
+    graph: JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)["@graph"],
+  }));
+  const profile = head.graph.find((node) => node["@type"] === "ProfilePage");
+  const person = head.graph.find((node) => node["@type"] === "Person");
+  check(head.canonical === `${SITE_URL}${path}` && head.ogUrl === head.canonical, `[switch ${path}] canonical and social URL follow the visible page`);
+  check(
+    head.ogTitle === dict.meta.title && head.ogDescription === dict.meta.ogDescription && head.twitterDescription === dict.meta.ogDescription,
+    `[switch ${path}] social previews follow the visible language`
+  );
+  check(
+    head.locale === (path === "/fr/" ? "fr_FR" : "en_US") && head.alternate === (path === "/fr/" ? "en_US" : "fr_FR"),
+    `[switch ${path}] Open Graph locale and alternate switch together`
+  );
+  check(
+    profile.url === head.canonical && person.description === dict.hero.description,
+    `[switch ${path}] identity graph follows the visible language`
+  );
+}
+
+async function checkCasePermalinks(browser, baseUrl) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce" });
+  const page = await context.newPage();
+  const errors = trackErrors(page, baseUrl);
+  for (const { path, dict } of PAGES) {
+    await page.goto(new URL(`${path}#sgg`, baseUrl).href, { waitUntil: "networkidle" });
+    const activeLabel = await page.getAttribute('#projects button[aria-current="true"]', "aria-label");
+    check(activeLabel?.includes(dict.projects.cases.sgg.h3), `[permalink ${path}] direct URL selects the requested case`);
+    const alignment = await page.$eval("#sgg", (card) => {
+      const track = card.closest('[class*="carouselTrack"]');
+      return Math.abs(card.getBoundingClientRect().left - track.getBoundingClientRect().left);
+    });
+    check(alignment < 3, `[permalink ${path}] requested case is visible in the carousel`);
+    const projectLinks = await page.$$eval("#projects a", (links) => links.map((link) => link.getAttribute("href")));
+    check(
+      projectLinks.length === CASE_IDS.length && projectLinks.every((href) => CASE_IDS.some((id) => href === `#${id}`)),
+      `[permalink ${path}] case links are local destinations, with no private repository links`
+    );
+    await page.evaluate(() => { window.location.hash = "previzma"; });
+    await page.waitForFunction(() => document.querySelector('#projects button[aria-current="true"]')?.getAttribute("aria-label").includes("PREVIZMA"));
+    check(true, `[permalink ${path}] fragment navigation selects another case`);
+    await page.goBack();
+    await page.waitForFunction(() => window.location.hash === "#sgg" && document.querySelector('#projects button[aria-current="true"]')?.getAttribute("aria-label").includes("SGG"));
+    check(true, `[permalink ${path}] browser Back restores the previous case`);
+    const targetLanguage = path === "/" ? "fr" : "en";
+    await page.click(`nav [class*="desktopNav"] a[hreflang="${targetLanguage}"]`);
+    await page.waitForFunction((lang) => document.documentElement.lang === lang, targetLanguage);
+    check(new URL(page.url()).hash === "#sgg", `[permalink ${path}] language switch preserves the case destination`);
+  }
+  check(errors.length === 0, `[permalink] no console errors${errors.length ? `: ${errors.join("; ")}` : ""}`);
   await context.close();
 }
 
@@ -374,6 +463,7 @@ try {
   await checkHydration(browser, baseUrl, { name: "fr/dark", path: "/fr/", storage: { theme: "dark" }, expect: { theme: "dark", lang: "fr" } });
   await checkMobileHero(browser, baseUrl);
   await checkLanguageSwitch(browser, baseUrl);
+  await checkCasePermalinks(browser, baseUrl);
   await checkContrast(browser, baseUrl);
   await checkSections(browser, baseUrl);
   await checkWithoutJavaScript(browser, baseUrl);

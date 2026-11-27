@@ -1,9 +1,9 @@
 import magmaLogo from "../../assets/nortis_logo.jpg";
 import chamiongLogo from "../../assets/chamiong_logo.webp";
 import dxcLogo from "../../assets/dxc_logo.svg";
-import qodeepLogo from "../../assets/qodeep_logo.webp";
 import previzmaLogo from "../../assets/previzma_logo.webp";
 import sggLogo from "../../assets/sgg-logo.png";
+import qodeepLogo from "../../assets/qodeep_logo.webp";
 
 // Single source for the engineering cases: rendered by Projects.jsx and
 // emitted as CreativeWork structured data by src/seo/structuredData.js.
@@ -36,14 +36,6 @@ export const cases = [
     keywords: "Enterprise Systems, BI Engineering, Power BI, Dataverse, Power Apps, DAX, Run Teams",
   },
   {
-    id: "qodeep",
-    logo: qodeepLogo,
-    width: 256,
-    height: 256,
-    logoType: "circle",
-    keywords: "Architecture Audit, B2B Systems, AI Orchestration, Technical Governance, Digital Products",
-  },
-  {
     id: "previzma",
     logo: previzmaLogo,
     width: 512,
@@ -58,5 +50,13 @@ export const cases = [
     height: 84,
     logoType: "sgg",
     keywords: "Odoo, Python, Public Sector ERP, Workflow Automation, BPMN, RBAC Security",
+  },
+  {
+    id: "qodeep",
+    logo: qodeepLogo,
+    width: 256,
+    height: 256,
+    logoType: "circle",
+    keywords: "Independent Engineering, Business Systems, Digital Products, ERP Integration, Applied AI, Backend Architecture",
   },
 ];

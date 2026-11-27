@@ -16,9 +16,9 @@ export const en = {
   hero: {
     name: "ACHRAF MALKI",
     role: "Software Engineer & IT Consultant",
-    tagline: "ERP & CRM · Business Process · Cloud & AI Integration",
+    tagline: "Backend Systems · ERP & CRM · Cloud & AI Integration",
     description:
-      "I turn business needs into working ERP and CRM solutions, working closely with management and operational teams, from process analysis through to delivery. Hands-on with Odoo, grounded in SAP S/4HANA end-to-end processes, with CRM work on Salesforce and HubSpot, backed by solid engineering in cloud and AI integration.",
+      "I’m Achraf Malki, a software engineer and IT consultant based in Rabat, Morocco. I turn business needs into ERP and CRM solutions, from process analysis to delivery. My work combines Odoo integration, Java / Spring Boot backend systems, cloud infrastructure, and applied AI.",
     viewResume: "View Resume",
     downloadResume: "Download Resume",
     portraitAlt: "Portrait of Achraf Malki",
@@ -28,6 +28,7 @@ export const en = {
   },
   projects: {
     sectionTitle: "Engineering Cases",
+    caseStudyGenre: "Engineering case study",
     carouselAria: "Engineering Cases Carousel",
     prevSlide: "Previous engineering case",
     nextSlide: "Next engineering case",
@@ -37,44 +38,56 @@ export const en = {
       magma: {
         h3: "MAGMA (Nortis Studio)",
         subtitle: "Enterprise AI Orchestration & Anti-Hallucination Engine",
+        role: "Software Engineer, AI & Cloud",
+        period: "January 2026–present",
         description:
-          "Architected the Portier/Worker orchestration model, strict idempotence rules, PostgreSQL RLS, and Zero PII lifecycle. Integrated structural validation and anti-hallucination controls for dependable B2B intelligence.",
+          "At Nortis Studio, I architected the Portier/Worker model for a B2B intelligence platform coordinating concurrent AI workflows. I designed idempotence rules, PostgreSQL Row Level Security, an immutable audit trail, and a Zero PII data lifecycle. Retrieval pipelines and structural validation help keep operations traceable and tenant-isolated when requests are retried or interrupted.",
         alt: "Nortis Studio logo for the MAGMA enterprise AI case study",
       },
       chamiong: {
         h3: "CHAMIONG",
         subtitle: "Headless ERP Decoupling & B2B Commerce",
+        role: "Full Stack Engineer, Headless ERP & B2B",
+        period: "November 2025–present",
         description:
-          "Led the digital decoupling of an industrial leader from its core Odoo ERP. Engineered a decoupled Next.js + Sanity presentation layer via resilient JSON-RPC connectors with trilingual RTL catalog management.",
+          "I lead the digital decoupling of Chamiong’s public catalogue and B2B experience from its Odoo operational core. A Next.js presentation layer and Sanity-managed content connect through resilient JSON-RPC integrations. The catalogue is indexable, while prices and stock require authentication. French, English, and Arabic support, including RTL, lets the client manage multilingual content and catalogue operations.",
         alt: "CHAMIONG logo for the hybrid headless commerce case study",
-      },
-      qodeep: {
-        h3: "QODEEP",
-        subtitle: "Independent Architecture Consultancy & Digital Products",
-        description:
-          "Delivering resilient B2B architectures, contextual AI workflows, and digital transformations. Directing technical audits, enterprise migrations, and end-to-end client handovers.",
-        alt: "QODEEP IT Engineering and Architecture Consulting logo",
       },
       previzma: {
         h3: "PREVIZMA",
         subtitle: "Decoupled B2B Sales Intelligence Platform & ML Engine",
+        role: "Independent Engineering Project",
+        period: "April 2026–present",
         description:
-          "Engineered an open-architecture sales intelligence platform with Java 21, Spring Boot, and PostgreSQL. Decoupled predictive ML forecasting via a dedicated FastAPI microservice and Angular frontend.",
+          "I am developing Previzma to turn industrial B2B sales history into forecasts, operational alerts, and What-If simulations. Java 21, Spring Boot, and PostgreSQL handle the business API and company-scoped access; a separate FastAPI service handles forecasting for an Angular frontend. The MVP uses a statistical baseline by default, with LightGBM evaluated as a gated option.",
         alt: "Previzma Java Spring Boot microservices platform logo",
       },
       dxc: {
-        h3: "DXC Technology",
+        h3: "DXC Technology Morocco",
         subtitle: "Business Intelligence & Business Applications — RUN Teams",
+        role: "BI & Business Applications Engineering",
+        period: "July–September 2026",
         description:
-          "Engineered a competency coverage management platform for production RUN teams across the Insurance Service Line. Built the data pipeline, Dataverse application layer, and executive Power BI dashboards.",
+          "At DXC Technology Morocco, I worked on competency coverage management for production RUN teams in the Insurance Service Line. My contribution spanned the competency model, operational data pipeline, business-rule validation, Power Apps and Dataverse application layer, and Power BI dashboards. The scope connected source-data maintenance to the indicators used for management decisions.",
         alt: "DXC Technology enterprise systems and BI engineering logo",
       },
       sgg: {
         h3: "Secrétariat Général du Gouvernement (SGG)",
         subtitle: "Public Sector Enterprise ERP & Process Automation",
+        role: "ERP Implementation & Process Automation",
+        period: "July–August 2025",
         description:
-          "Contributed to an end-to-end Odoo implementation for the Direction of the Official Printing Office. Engineered custom Python modules, BPMN approval workflows, and strict RBAC across core operations.",
+          "I contributed to an Odoo implementation for the Direction of the Official Printing Office at Morocco’s General Secretariat of the Government. The work covered business analysis, custom Python modules, PostgreSQL, BPMN approval workflows, role-based access, documentation, and knowledge transfer. The ERP scope connected sales, subscriptions, stock, manufacturing, accounting, CRM, and HR processes.",
         alt: "Secrétariat Général du Gouvernement (SGG) ERP architecture logo",
+      },
+      qodeep: {
+        h3: "QODEEP",
+        subtitle: "Business Systems & Digital Products",
+        role: "Independent Engineering",
+        period: "Ongoing",
+        description:
+          "Qodeep brings together independent work on business systems and digital products. My engineering contributions span backend architecture, ERP integration, applied AI workflows, cloud delivery, and technical documentation.",
+        alt: "Qodeep logo for the independent engineering project",
       },
     },
   },
@@ -162,9 +175,9 @@ export const en = {
   meta: {
     title: "Achraf Malki | Software Engineer & IT Consultant",
     description:
-      "Achraf Malki is a Software Engineer and IT Consultant specializing in enterprise AI orchestration, hybrid headless commerce, and secure B2B integrations.",
+      "Achraf Malki, software engineer and IT consultant in Rabat, Morocco. Backend systems, Odoo ERP integration, cloud infrastructure, and applied AI.",
     ogDescription:
-      "Achraf Malki engineers enterprise AI, headless commerce, and secure B2B systems that hold up under pressure.",
+      "Achraf Malki — Software Engineer & IT Consultant in Rabat, Morocco. Backend systems, ERP & CRM integration, cloud, and applied AI.",
   },
 };
 

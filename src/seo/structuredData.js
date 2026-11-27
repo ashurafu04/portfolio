@@ -1,6 +1,7 @@
 import { cases } from "../sections/ProjectSection/casesData";
+import { featuredCertifications } from "../sections/CertificationsSection/certificationsData";
 import { LOCALES } from "../i18n/config";
-import { SITE_URL, PORTRAIT, PROFILES, KNOWS_ABOUT, CONTENT_UPDATED } from "./site";
+import { SITE_URL, PORTRAIT, PROFILES, WORK_LOCATION, KNOWS_ABOUT, CONTENT_UPDATED } from "./site";
 
 const PERSON_ID = `${SITE_URL}/#person`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
@@ -21,10 +22,13 @@ export function buildStructuredData(language, t) {
       "@type": "CreativeWork",
       "@id": `${SITE_URL}/#${id}`,
       name: `${copy.h3} — ${copy.subtitle}`,
-      description: copy.description,
+      genre: t.projects.caseStudyGenre,
+      description: `${copy.role} (${copy.period}). ${copy.description}`,
       keywords,
+      author: { "@id": PERSON_ID },
       creator: { "@id": PERSON_ID },
-      url: `${pageUrl}#projects`,
+      url: `${pageUrl}#${id}`,
+      temporalCoverage: copy.period,
       inLanguage,
     };
   });
@@ -36,6 +40,8 @@ export function buildStructuredData(language, t) {
         "@type": "Person",
         "@id": PERSON_ID,
         name: "Achraf Malki",
+        givenName: "Achraf",
+        familyName: "Malki",
         url: `${SITE_URL}/`,
         image: {
           "@type": "ImageObject",
@@ -48,8 +54,17 @@ export function buildStructuredData(language, t) {
         },
         jobTitle: t.hero.role,
         description: t.hero.description,
+        workLocation: WORK_LOCATION,
         knowsAbout: KNOWS_ABOUT,
         sameAs: [PROFILES.x, PROFILES.github, PROFILES.linkedin],
+        subjectOf: caseNodes.map((node) => ({ "@id": node["@id"] })),
+        hasCredential: featuredCertifications.map(({ title, issuer, url, kind }) => ({
+          "@type": "EducationalOccupationalCredential",
+          name: title,
+          credentialCategory: t.certifications.kinds[kind],
+          recognizedBy: { "@type": "Organization", name: issuer },
+          url,
+        })),
         mainEntityOfPage: { "@id": profileId },
       },
       {

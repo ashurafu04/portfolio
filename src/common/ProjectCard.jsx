@@ -9,17 +9,20 @@ const logoClasses = {
 };
 
 function ProjectCard({
+  id,
   src,
   alt,
   width,
   height,
   h3,
   subtitle,
+  role,
+  period,
   description,
   logoType = "square",
 }) {
   return (
-    <article className={styles.card}>
+    <article id={id} className={styles.card} aria-labelledby={`${id}-title`}>
       <div className={styles.imageContainer}>
         <img
           className={`${styles.logo} ${logoClasses[logoType] || styles.logoSquare}`}
@@ -31,8 +34,9 @@ function ProjectCard({
           decoding="async"
         />
       </div>
-      <h3>{h3}</h3>
+      <h3 id={`${id}-title`}><a className={styles.permalink} href={`#${id}`}>{h3}</a></h3>
       {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
+      <p className={styles.engagement}>{role} · {period}</p>
       {description && <p className={styles.description}>{description}</p>}
     </article>
   );

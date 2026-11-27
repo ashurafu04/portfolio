@@ -21,7 +21,7 @@ function Projects() {
   const scrollTimeoutRef = useRef(null);
   const rafRef = useRef(null);
 
-  const scrollToSlide = useCallback((index) => {
+  const scrollToSlide = useCallback((index, behavior = "smooth") => {
     const track = trackRef.current;
     const targetSlide = slideRefs.current[index];
     if (!track || !targetSlide) return;
@@ -36,7 +36,7 @@ function Projects() {
     const targetOffset = targetSlide.offsetLeft - track.offsetLeft;
     track.scrollTo({
       left: targetOffset,
-      behavior: "smooth",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : behavior,
     });
 
     scrollTimeoutRef.current = setTimeout(() => {
@@ -99,6 +99,22 @@ function Projects() {
     return () => window.removeEventListener("resize", handleResize);
   }, [activeIndex]);
 
+  // A cited case URL must open the corresponding slide, including when
+  // following a permalink or using browser Back/Forward.
+  useEffect(() => {
+    const alignWithHash = () => {
+      const index = cases.findIndex(({ id }) => `#${id}` === window.location.hash);
+      if (index >= 0) scrollToSlide(index, "instant");
+    };
+    alignWithHash();
+    window.addEventListener("hashchange", alignWithHash);
+    window.addEventListener("popstate", alignWithHash);
+    return () => {
+      window.removeEventListener("hashchange", alignWithHash);
+      window.removeEventListener("popstate", alignWithHash);
+    };
+  }, [scrollToSlide]);
+
   const handleKeyDown = (e) => {
     if (e.key === "ArrowLeft") {
       e.preventDefault();
@@ -151,12 +167,15 @@ function Projects() {
               aria-label={`${index + 1} ${t.projects.of} ${engineeringCases.length}: ${item.h3}`}
             >
               <ProjectCard
+                id={item.id}
                 src={item.logo}
                 alt={item.alt}
                 width={item.width}
                 height={item.height}
                 h3={item.h3}
                 subtitle={item.subtitle}
+                role={item.role}
+                period={item.period}
                 description={item.description}
                 logoType={item.logoType}
               />

@@ -16,9 +16,9 @@ export const fr = {
   hero: {
     name: "ACHRAF MALKI",
     role: "Ingénieur Logiciel & Consultant IT",
-    tagline: "ERP & CRM · Processus Métier · Intégration Cloud & IA",
+    tagline: "Systèmes Backend · ERP & CRM · Intégration Cloud & IA",
     description:
-      "Je traduis les besoins métier en solutions ERP et CRM concrètes, en travaillant au plus près des directions et des équipes opérationnelles, de l'analyse des processus jusqu'à la livraison. Expérience opérationnelle sur Odoo, solide maîtrise des processus de bout en bout SAP S/4HANA, projets CRM sur Salesforce et HubSpot, le tout appuyé par un vrai socle technique en intégration cloud et IA.",
+      "Je suis Achraf Malki, ingénieur logiciel et consultant IT basé à Rabat, au Maroc. Je transforme les besoins métier en solutions ERP et CRM, de l’analyse des processus à la livraison. Mon travail associe intégration Odoo, systèmes backend Java / Spring Boot, infrastructure cloud et IA appliquée.",
     viewResume: "Voir le CV",
     downloadResume: "Télécharger le CV",
     portraitAlt: "Portrait d'Achraf Malki",
@@ -28,6 +28,7 @@ export const fr = {
   },
   projects: {
     sectionTitle: "Cas d'Ingénierie",
+    caseStudyGenre: "Étude de cas d’ingénierie",
     carouselAria: "Carrousel des cas d'ingénierie",
     prevSlide: "Cas d'ingénierie précédent",
     nextSlide: "Cas d'ingénierie suivant",
@@ -37,44 +38,56 @@ export const fr = {
       magma: {
         h3: "MAGMA (Nortis Studio)",
         subtitle: "Orchestration IA d'Entreprise & Moteur Anti-Hallucination",
+        role: "Ingénieur Logiciel, IA & Cloud",
+        period: "Janvier 2026–aujourd’hui",
         description:
-          "Architecture du modèle d'orchestration Portier/Worker, règles strictes d'idempotence, PostgreSQL RLS et cycle de vie Zero PII. Intégration de validation structurelle et de contrôles anti-hallucination pour une intelligence B2B fiable.",
+          "Chez Nortis Studio, j’ai conçu le modèle Portier/Worker d’une plateforme d’intelligence B2B orchestrant des workflows IA concurrents. J’ai défini les règles d’idempotence, la sécurité par ligne PostgreSQL, une piste d’audit immuable et un cycle de vie Zero PII. Les pipelines de recherche et la validation structurelle contribuent à la traçabilité et à l’isolation des tenants lors des reprises de requêtes.",
         alt: "Logo Nortis Studio pour l'étude de cas d'IA d'entreprise MAGMA",
       },
       chamiong: {
         h3: "CHAMIONG",
         subtitle: "Découplage ERP Headless & Commerce B2B",
+        role: "Ingénieur Full Stack, ERP Headless & B2B",
+        period: "Novembre 2025–aujourd’hui",
         description:
-          "Direction du découplage digital d'un leader industriel de son ERP Odoo central. Conception d'une couche de présentation Next.js + Sanity découplée via connecteurs JSON-RPC résilients avec gestion de catalogue trilingue RTL.",
+          "Je pilote le découplage du catalogue public et de l’expérience B2B de Chamiong de son socle opérationnel Odoo. Une couche Next.js et des contenus gérés dans Sanity communiquent via des intégrations JSON-RPC résilientes. Le catalogue est indexable ; prix et stocks nécessitent une authentification. Le français, l’anglais et l’arabe, avec prise en charge RTL, permettent au client de gérer ses contenus et son catalogue multilingues.",
         alt: "Logo CHAMIONG pour l'étude de cas de commerce headless hybride",
-      },
-      qodeep: {
-        h3: "QODEEP",
-        subtitle: "Conseil en Architecture Indépendante & Produits Digitaux",
-        description:
-          "Conception d'architectures B2B résilientes, workflows d'IA contextuelle et transformations digitales. Conduite d'audits techniques, migrations d'entreprise et transferts clients de bout en bout.",
-        alt: "Logo QODEEP Conseil en ingénierie et architecture IT",
       },
       previzma: {
         h3: "PREVIZMA",
         subtitle: "Plateforme d'Intelligence Commerciale B2B Découplée & Moteur ML",
+        role: "Projet d’Ingénierie Indépendant",
+        period: "Avril 2026–aujourd’hui",
         description:
-          "Conception d'une plateforme d'intelligence commerciale à architecture ouverte avec Java 21, Spring Boot et PostgreSQL. Découplage de prévisions prédictives ML via un microservice dédié FastAPI et frontend Angular.",
+          "Je développe Previzma pour transformer l’historique des ventes B2B industrielles en prévisions, alertes opérationnelles et simulations What-If. Java 21, Spring Boot et PostgreSQL portent l’API métier et les accès cloisonnés par entreprise ; un service FastAPI distinct fournit les prévisions au frontend Angular. Le MVP utilise par défaut une référence statistique, avec LightGBM évalué comme option sous conditions de validation.",
         alt: "Logo de la plateforme de microservices Java Spring Boot Previzma",
       },
       dxc: {
-        h3: "DXC Technology",
+        h3: "DXC Technology Morocco",
         subtitle: "Business Intelligence & Applications Métier — Équipes RUN",
+        role: "Ingénierie BI & Applications Métier",
+        period: "Juillet–septembre 2026",
         description:
-          "Conception d'une plateforme de gestion de couverture des compétences pour les équipes de production RUN sur la ligne de service Assurance. Pipeline de données, couche Dataverse et tableaux de bord Power BI de direction.",
+          "Chez DXC Technology Morocco, j’ai travaillé sur la gestion de la couverture des compétences des équipes RUN de production de la ligne de service Assurance. Ma contribution couvrait le modèle de compétences, le pipeline de données opérationnelles, la validation des règles métier, la couche Power Apps et Dataverse, et les tableaux de bord Power BI. Le périmètre reliait la saisie des données aux indicateurs de décision.",
         alt: "Logo ingénierie BI et systèmes d'entreprise DXC Technology",
       },
       sgg: {
         h3: "Secrétariat Général du Gouvernement (SGG)",
         subtitle: "ERP Secteur Public & Automatisation des Processus",
+        role: "Implémentation ERP & Automatisation des Processus",
+        period: "Juillet–août 2025",
         description:
-          "Contribution à l'implémentation complète d'Odoo pour la Direction de l'Imprimerie Officielle. Développement de modules Python sur mesure, workflows d'approbation BPMN et gestion stricte des droits d'accès.",
+          "J’ai contribué à une implémentation Odoo pour la Direction de l’Imprimerie Officielle au Secrétariat Général du Gouvernement du Maroc. Le travail couvrait l’analyse métier, les modules Python, PostgreSQL, les circuits d’approbation BPMN, les droits d’accès par rôle, la documentation et le transfert de connaissances. Le périmètre ERP reliait ventes, abonnements, stocks, fabrication, comptabilité, CRM et ressources humaines.",
         alt: "Logo architecture ERP Secrétariat Général du Gouvernement (SGG)",
+      },
+      qodeep: {
+        h3: "QODEEP",
+        subtitle: "Systèmes Métier & Produits Numériques",
+        role: "Ingénierie Indépendante",
+        period: "En cours",
+        description:
+          "Qodeep regroupe des travaux indépendants sur les systèmes métier et les produits numériques. Mes contributions techniques couvrent l’architecture backend, l’intégration ERP, les workflows d’IA appliquée, le déploiement cloud et la documentation technique.",
+        alt: "Logo Qodeep pour le projet d’ingénierie indépendant",
       },
     },
   },
@@ -162,9 +175,9 @@ export const fr = {
   meta: {
     title: "Achraf Malki | Ingénieur Logiciel & Consultant IT",
     description:
-      "Achraf Malki est ingénieur logiciel et consultant IT, spécialisé en orchestration d'IA d'entreprise, commerce headless hybride et intégrations B2B sécurisées.",
+      "Achraf Malki, ingénieur logiciel et consultant IT à Rabat, au Maroc. Systèmes backend, intégration ERP Odoo, infrastructure cloud et IA appliquée.",
     ogDescription:
-      "Achraf Malki conçoit des systèmes d'IA d'entreprise, de commerce headless et B2B sécurisés qui tiennent sous pression.",
+      "Achraf Malki — Ingénieur Logiciel & Consultant IT à Rabat, au Maroc. Systèmes backend, intégration ERP & CRM, cloud et IA appliquée.",
   },
 };
 

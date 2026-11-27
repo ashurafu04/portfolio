@@ -5,7 +5,7 @@
 # achrafmalki.dev
 
 Source for the professional site of **Achraf Malki**, Software Engineer & IT Consultant:<br>
-enterprise AI orchestration, headless commerce and cloud infrastructure.
+backend systems, ERP & CRM integration, cloud infrastructure and applied AI, based in Rabat, Morocco.
 
 [Live site](https://achrafmalki.dev) · [Version française](https://achrafmalki.dev/fr/) · [LinkedIn](https://www.linkedin.com/in/achraf-malki/)
 
@@ -79,8 +79,8 @@ npm run preview    # serve dist/ locally
 
 ## Content changes
 
-- **Copy:** `src/i18n/locales/en.js` and `fr.js` (same shape).
-- **Engineering cases:** add the entry to `src/sections/ProjectSection/casesData.js` and its copy under `projects.cases` in both locales. It appears in the UI and the structured data.
+- **Copy:** `src/i18n/locales/en.js` and `fr.js` (same shape). Keep the hero biography, descriptions and social metadata aligned across both languages. Case-study `role` labels describe the engineering contribution; `period` supplies the verified engagement dates.
+- **Engineering cases:** add the entry to `src/sections/ProjectSection/casesData.js` and its copy under `projects.cases` in both locales. Its `id` becomes a shareable fragment (`/#previzma`, `/fr/#previzma`) in both the UI and structured data. Descriptions should explain the problem, contribution and implementation without requiring access to employer or client repositories.
 - **Certifications:** `src/sections/CertificationsSection/certificationsData.js`. `featuredCertifications` is the static first row; `learningCertifications` is the moving continuous-learning row. `kind` must match how the issuer classifies the credential.
 - **Content date:** bump `CONTENT_UPDATED` in `src/seo/site.js` when page content changes (drives `dateModified` and sitemap `lastmod`).
 - **Portrait:** `python scripts/generate-portrait.py path/to/photo.png` (square photo, circular cut-out on a white canvas; needs Pillow). It replaces `public/achraf-malki.png` at the same URL and rebuilds the WebP sizes. Then update `PORTRAIT` in `src/seo/site.js` if the size changed, and run `scripts/generate-og.ps1`.

@@ -14,10 +14,25 @@ const escapeJsonForScript = (json) => json.replace(/</g, "\\u003c");
 
 const pageUrl = (language) => `${SITE_URL}${LOCALES[language].path}`;
 
+// Shared by the prerender and in-place language switching so visible copy,
+// canonical URL, social previews, and the identity graph stay in one locale.
+function localizedMeta(language, t) {
+  return [
+    ["name", "description", t.meta.description],
+    ["property", "og:url", pageUrl(language)],
+    ["property", "og:locale", LOCALES[language].ogLocale],
+    ["property", "og:title", t.meta.title],
+    ["property", "og:description", t.meta.ogDescription],
+    ["property", "og:image:alt", t.meta.title],
+    ["name", "twitter:title", t.meta.title],
+    ["name", "twitter:description", t.meta.ogDescription],
+    ["name", "twitter:image:alt", t.meta.title],
+  ];
+}
+
 // Language-specific <head> tags for one prerendered page. Language-neutral
 // tags (charset, robots, og:image, fonts, boot script) stay in index.html.
 export function renderHead(language, t) {
-  const { ogLocale } = LOCALES[language];
   const url = pageUrl(language);
   const alternates = Object.keys(LOCALES).map(
     (lang) => `<link rel="alternate" hreflang="${lang}" href="${pageUrl(lang)}" />`
@@ -29,21 +44,34 @@ export function renderHead(language, t) {
 
   return [
     `<title>${escapeAttr(t.meta.title)}</title>`,
-    `<meta name="description" content="${escapeAttr(t.meta.description)}" />`,
     `<link rel="canonical" href="${url}" />`,
     ...alternates,
     `<link rel="alternate" hreflang="x-default" href="${pageUrl(DEFAULT_LANGUAGE)}" />`,
-    `<meta property="og:url" content="${url}" />`,
-    `<meta property="og:locale" content="${ogLocale}" />`,
+    ...localizedMeta(language, t).map(
+      ([attribute, key, value]) => `<meta ${attribute}="${key}" content="${escapeAttr(value)}" />`
+    ),
     ...ogAlternates,
-    `<meta property="og:title" content="${escapeAttr(t.meta.title)}" />`,
-    `<meta property="og:description" content="${escapeAttr(t.meta.ogDescription)}" />`,
-    `<meta property="og:image:alt" content="${escapeAttr(t.meta.title)}" />`,
-    `<meta name="twitter:title" content="${escapeAttr(t.meta.title)}" />`,
-    `<meta name="twitter:description" content="${escapeAttr(t.meta.ogDescription)}" />`,
-    `<meta name="twitter:image:alt" content="${escapeAttr(t.meta.title)}" />`,
     `<script type="application/ld+json">${escapeJsonForScript(structuredData)}</script>`,
   ].join("\n    ");
+}
+
+export function updateDocumentHead(language, t) {
+  document.documentElement.lang = LOCALES[language].htmlLang;
+  document.title = t.meta.title;
+  document.querySelector('link[rel="canonical"]')?.setAttribute("href", pageUrl(language));
+  for (const [attribute, key, value] of localizedMeta(language, t)) {
+    document.querySelector(`meta[${attribute}="${key}"]`)?.setAttribute("content", value);
+  }
+  document.querySelectorAll('meta[property="og:locale:alternate"]').forEach((tag) => tag.remove());
+  for (const [lang, locale] of Object.entries(LOCALES)) {
+    if (lang === language) continue;
+    const tag = document.createElement("meta");
+    tag.setAttribute("property", "og:locale:alternate");
+    tag.setAttribute("content", locale.ogLocale);
+    document.head.appendChild(tag);
+  }
+  const structuredData = document.querySelector('script[type="application/ld+json"]');
+  if (structuredData) structuredData.textContent = JSON.stringify(buildStructuredData(language, t));
 }
 
 export function renderSitemap() {
