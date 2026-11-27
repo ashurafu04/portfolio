@@ -15,6 +15,8 @@
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
+    "indexnow": "node scripts/indexnow.mjs",
+    "test:indexnow": "node --test scripts/test-indexnow.mjs",
     "test": "node scripts/test-e2e.mjs"
   },
   "dependencies": {

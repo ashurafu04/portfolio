@@ -2,6 +2,10 @@
   command = "npm run build"
   publish = "dist"
 
+# Notify participating engines after a successful production deployment.
+[[plugins]]
+  package = "./plugins/indexnow"
+
 [[redirects]]
   from = "https://achrafmalki.netlify.app/*"
   to = "https://achrafmalki.dev/:splat"

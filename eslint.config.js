@@ -45,7 +45,7 @@ export default [
   {
     // Build and test scripts run in Node; Playwright page.evaluate()
     // callbacks inside them run in the browser.
-    files: ["scripts/**/*.mjs"],
+    files: ["scripts/**/*.mjs", "plugins/**/*.js"],
     languageOptions: {
       ecmaVersion: "latest",
       sourceType: "module",

@@ -41,6 +41,7 @@ CI runs on every push and pull request:
 |---|---|
 | `npm run lint` | ESLint across the app and the Node build/test scripts |
 | `npm run build` | Prerender succeeds and every page contains its portrait, headings, sections, canonical and JSON-LD |
+| `npm run test:indexnow` | Ownership proof, changed-page detection, production-only notifications, and API failure handling; all requests mocked |
 | `npm test` | Playwright against the production build: localized markup and structured data per URL; hydration without DOM replacement (light/dark × EN/FR); language switching and history; AA contrast in both themes; mobile hero fits a 375×667 viewport; marquee accessibility and reduced motion; no-JavaScript rendering |
 
 ## Project layout
@@ -84,6 +85,16 @@ npm run preview    # serve dist/ locally
 - **Certifications:** `src/sections/CertificationsSection/certificationsData.js`. `featuredCertifications` is the static first row; `learningCertifications` is the moving continuous-learning row. `kind` must match how the issuer classifies the credential.
 - **Content date:** bump `CONTENT_UPDATED` in `src/seo/site.js` when page content changes (drives `dateModified` and sitemap `lastmod`).
 - **Portrait:** `python scripts/generate-portrait.py path/to/photo.png` (square photo, circular cut-out on a white canvas; needs Pillow). It replaces `public/achraf-malki.png` at the same URL and rebuilds the WebP sizes. Then update `PORTRAIT` in `src/seo/site.js` if the size changed, and run `scripts/generate-og.ps1`.
+
+## IndexNow notifications
+
+The local Netlify plugin in `plugins/indexnow/` runs on `onSuccess`, after a successful production deploy. It reads the published sitemap, compares page HTML hashes with the last acknowledged production snapshot in Netlify's build cache, and submits added, changed, or removed page URLs to the IndexNow endpoint. Local builds, CI, preview deploys, and unchanged pages do not send notifications. Clearing the build cache causes the next production deploy to submit all sitemap pages again.
+
+The ownership key is a public verification file in `public/`, not an account credential. The plugin verifies that the key is live before submitting, accepts HTTP 200 or 202, and retries transient failures. A failed notification produces a deploy-log warning and is retried on the next production deploy; it does not take down the website.
+
+For recovery, run `npm run build`, then `npm run indexnow -- --dry-run` to review the canonical page URLs, or `npm run indexnow` to submit them after verifying the production deployment is live. The manual command does not update Netlify's cached snapshot.
+
+IndexNow notifies Bing and other participating engines. It does not submit to Google or guarantee crawling, indexing, rankings, or AI citations. Google discovery continues through the sitemap and Search Console.
 
 ## Rights
 
