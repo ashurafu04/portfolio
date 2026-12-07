@@ -22,6 +22,18 @@ import sapLogo from "../../assets/sap-logo.svg";
 // strongest vendor names and delivery leadership.
 export const featuredCertifications = [
   {
+    id: "sap-joule-studio-developer",
+    title: "SAP Certified - Joule Studio Developer",
+    issuer: "SAP",
+    date: "Dec 2026",
+    validUntil: "2027-12-06",
+    credentialId: "5091a4e7-d65d-4e56-88fa-a4edde305661",
+    url: "https://www.credly.com/badges/5091a4e7-d65d-4e56-88fa-a4edde305661",
+    logo: sapLogo,
+    skills: "Joule Studio · SAP BTP · AI Assisted Development",
+    kind: "professional",
+  },
+  {
     id: "oracle-java-17",
     title: "Oracle Certified Professional: Java SE 17 Developer",
     issuer: "Oracle",
@@ -31,18 +43,6 @@ export const featuredCertifications = [
     logo: oracleLogo,
     skills: "Java SE 17 · Core Java · OOP Architecture",
     kind: "professional",
-  },
-  {
-    id: "sap-professional-fundamentals",
-    title: "SAP Professional Fundamentals",
-    issuer: "SAP",
-    platform: "Coursera",
-    date: "Oct 2026",
-    credentialId: "OJK32PHNOJMD",
-    url: "https://www.coursera.org/account/accomplishments/verify/OJK32PHNOJMD",
-    logo: sapLogo,
-    skills: "SAP ERP · S/4HANA · Business Processes",
-    kind: "course",
   },
   {
     id: "aws-cloud-essentials",
@@ -74,6 +74,18 @@ export const featuredCertifications = [
 // scrolled past before it is read, so it holds a lighter course; the strongest
 // moving credential takes slot 2.
 export const learningCertifications = [
+  {
+    id: "sap-professional-fundamentals",
+    title: "SAP Professional Fundamentals",
+    issuer: "SAP",
+    platform: "Coursera",
+    date: "Oct 2026",
+    credentialId: "OJK32PHNOJMD",
+    url: "https://www.coursera.org/account/accomplishments/verify/OJK32PHNOJMD",
+    logo: sapLogo,
+    skills: "SAP ERP · S/4HANA · Business Processes",
+    kind: "course",
+  },
   {
     id: "umich-js-interactivity",
     title: "Interactivity with JavaScript",

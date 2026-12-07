@@ -19,8 +19,8 @@ export const fr = {
     tagline: "Systèmes Backend · ERP & CRM · Intégration Cloud & IA",
     description:
       "Je suis Achraf Malki, ingénieur logiciel et consultant IT basé à Rabat, au Maroc. Je transforme les besoins métier en solutions ERP et CRM, de l’analyse des processus à la livraison. Mon travail associe intégration Odoo, systèmes backend Java / Spring Boot, infrastructure cloud et IA appliquée.",
-    viewResume: "Voir le CV",
-    downloadResume: "Télécharger le CV",
+    viewResume: "Voir CV (EN)",
+    downloadResume: "Télécharger (EN)",
     portraitAlt: "Portrait d'Achraf Malki",
     xAria: "Achraf Malki sur X",
     githubAria: "Achraf Malki sur GitHub",
@@ -94,10 +94,11 @@ export const fr = {
   certifications: {
     sectionTitle: "Certifications",
     subtitle:
-      "Certification professionnelle Oracle et formation continue auprès de SAP, AWS, Google, Harvard CS50, IBM, Meta & HKUST.",
+      "Certifications professionnelles SAP et Oracle et formation continue auprès d’AWS, Google, Harvard CS50, IBM, Meta & HKUST.",
     learningTitle: "Formation continue",
     verifyCredential: "Vérifier",
     credentialId: "ID",
+    validUntil: "Valide jusqu’au",
     kinds: {
       professional: "Certification",
       specialization: "Spécialisation",

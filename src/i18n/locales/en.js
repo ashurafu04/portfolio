@@ -94,10 +94,11 @@ export const en = {
   certifications: {
     sectionTitle: "Certifications",
     subtitle:
-      "Oracle professional certification and continuous training from SAP, AWS, Google, Harvard CS50, IBM, Meta & HKUST.",
+      "SAP and Oracle professional certifications and continuous training from AWS, Google, Harvard CS50, IBM, Meta & HKUST.",
     learningTitle: "Continuous learning",
     verifyCredential: "Verify",
     credentialId: "ID",
+    validUntil: "Valid until",
     kinds: {
       professional: "Certification",
       specialization: "Specialization",

@@ -6,23 +6,18 @@ import githubDark from "../../assets/github-dark.svg";
 import linkedinLight from "../../assets/linkedin-light.svg";
 import linkedinDark from "../../assets/linkedin-dark.svg";
 import cvEnglish from "../../assets/cv_eng.pdf";
-import cvFrench from "../../assets/cv_fr.pdf";
 import portrait400 from "../../assets/portrait-400.webp";
 import portrait800 from "../../assets/portrait-800.webp";
 import ThemedImage from "../../common/ThemedImage";
 import { PORTRAIT, PROFILES } from "../../seo/site";
 import { useTranslation } from "../../i18n";
 
-// The resume follows the page language: /fr/ serves the French CV. fileName
-// names the download (the served URL is fingerprinted by Vite).
-const RESUMES = {
-  en: { url: cvEnglish, fileName: "Achraf-Malki-CV-EN.pdf" },
-  fr: { url: cvFrench, fileName: "Achraf-Malki-CV-FR.pdf" },
-};
+// The latest supplied CV is English. Both pages offer the same reviewed file;
+// French button labels state its language. Vite fingerprints the served URL.
+const cv = { url: cvEnglish, fileName: "Achraf-Malki-CV-EN.pdf" };
 
 function Hero() {
-  const { language, t } = useTranslation();
-  const cv = RESUMES[language];
+  const { t } = useTranslation();
 
   return (
     <section id="hero" className={styles.container}>

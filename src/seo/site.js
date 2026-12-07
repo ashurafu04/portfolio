@@ -46,4 +46,4 @@ export const KNOWS_ABOUT = [
 // Bump when page content changes; drives ProfilePage.dateModified and
 // sitemap <lastmod>. Not derived from build time, which would claim a
 // content change on every deploy.
-export const CONTENT_UPDATED = "2026-11-27";
+export const CONTENT_UPDATED = "2026-12-07";

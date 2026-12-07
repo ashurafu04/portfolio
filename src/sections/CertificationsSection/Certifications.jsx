@@ -4,7 +4,12 @@ import { useReveal } from "../../hooks/useReveal";
 import { useTranslation } from "../../i18n";
 
 function CertificationCard({ cert, t, compact = false, tabIndex }) {
-  const meta = [cert.issuer, cert.platform, cert.date].filter(Boolean);
+  const meta = [
+    cert.issuer,
+    cert.platform,
+    cert.date,
+    cert.validUntil && `${t.certifications.validUntil} ${cert.validUntil}`,
+  ].filter(Boolean);
 
   return (
     <a
