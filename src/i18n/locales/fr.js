@@ -39,7 +39,6 @@ export const fr = {
         h3: "MAGMA (Nortis Studio)",
         subtitle: "Systèmes IA propriétaires & orchestration multi-agents",
         role: "Responsable de l’ingénierie, MAGMA",
-        period: "Janvier 2026–aujourd’hui",
         description:
           "Chez Nortis Studio, je dirige l’ingénierie de MAGMA, du cadrage à la livraison de systèmes IA propriétaires et de workflows multi-agents. Son premier modèle, AE Partner, a réduit de 60 % le temps consacré aux tâches manuelles par les chargés de clientèle. J’ai conçu le backend Portier/Worker, les pipelines LLM/RAG, l’isolation des tenants PostgreSQL, les pistes d’audit immuables et le cycle de vie sans conservation de données personnelles.",
         alt: "Logo Nortis Studio pour l'étude de cas d'IA d'entreprise MAGMA",
@@ -48,7 +47,6 @@ export const fr = {
         h3: "CHAMIONG",
         subtitle: "Transformation digitale, intégration ERP & commerce B2B",
         role: "Ingénieur Full Stack, transformation digitale",
-        period: "Novembre 2025–aujourd’hui",
         description:
           "Je pilote la transformation digitale de Chamiong à travers l’automatisation des processus métier, l’intégration Odoo et les plateformes destinées aux clients. J’ai développé une plateforme de commerce B2B Next.js connectée à Odoo via JSON-RPC, livrée en recette utilisateur, et mis en production le site institutionnel en français, anglais et arabe, avec prise en charge RTL et contenus gérés dans Sanity.",
         alt: "Logo CHAMIONG pour l'étude de cas de commerce headless hybride",
@@ -57,7 +55,6 @@ export const fr = {
         h3: "PREVIZMA",
         subtitle: "Plateforme d'Intelligence Commerciale B2B Découplée & Moteur ML",
         role: "Projet d’Ingénierie Indépendant",
-        period: "Avril 2026–aujourd’hui",
         description:
           "Je développe Previzma pour transformer l’historique des ventes B2B industrielles en prévisions, alertes opérationnelles et simulations What-If. Java 21, Spring Boot et PostgreSQL portent l’API métier et les accès cloisonnés par entreprise ; un service FastAPI distinct fournit les prévisions au frontend Angular. Le MVP utilise par défaut une référence statistique, avec LightGBM évalué comme option sous conditions de validation.",
         alt: "Logo de la plateforme de microservices Java Spring Boot Previzma",
@@ -66,7 +63,6 @@ export const fr = {
         h3: "DXC Technology Morocco",
         subtitle: "Business Intelligence & Applications Métier — Équipes RUN",
         role: "Ingénierie BI & Applications Métier",
-        period: "Juillet–septembre 2026",
         description:
           "Chez DXC Technology Morocco, j’ai travaillé sur la gestion de la couverture des compétences des équipes RUN de production de la ligne de service Assurance. Ma contribution couvrait le modèle de compétences, le pipeline de données opérationnelles, la validation des règles métier, la couche Power Apps et Dataverse, et les tableaux de bord Power BI. Le périmètre reliait la saisie des données aux indicateurs de décision.",
         alt: "Logo ingénierie BI et systèmes d'entreprise DXC Technology",
@@ -75,7 +71,6 @@ export const fr = {
         h3: "Secrétariat Général du Gouvernement (SGG)",
         subtitle: "ERP Secteur Public & Automatisation des Processus",
         role: "Implémentation ERP & Automatisation des Processus",
-        period: "Juillet–août 2025",
         description:
           "J’ai contribué à une implémentation Odoo pour la Direction de l’Imprimerie Officielle au Secrétariat Général du Gouvernement du Maroc. Le travail couvrait l’analyse métier, les modules Python, PostgreSQL, les circuits d’approbation BPMN, les droits d’accès par rôle, la documentation et le transfert de connaissances. Le périmètre ERP reliait ventes, abonnements, stocks, fabrication, comptabilité, CRM et ressources humaines.",
         alt: "Logo architecture ERP Secrétariat Général du Gouvernement (SGG)",
@@ -84,7 +79,6 @@ export const fr = {
         h3: "QODEEP",
         subtitle: "Systèmes Métier & Produits Numériques",
         role: "Ingénierie Indépendante",
-        period: "En cours",
         description:
           "Qodeep regroupe des travaux indépendants sur les systèmes métier et les produits numériques. Mes contributions techniques couvrent l’architecture backend, l’intégration ERP, les workflows d’IA appliquée, le déploiement cloud et la documentation technique.",
         alt: "Logo Qodeep pour le projet d’ingénierie indépendant",

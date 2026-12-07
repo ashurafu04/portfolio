@@ -23,12 +23,11 @@ export function buildStructuredData(language, t) {
       "@id": `${SITE_URL}/#${id}`,
       name: `${copy.h3} — ${copy.subtitle}`,
       genre: t.projects.caseStudyGenre,
-      description: `${copy.role} (${copy.period}). ${copy.description}`,
+      description: `${copy.role}. ${copy.description}`,
       keywords,
       author: { "@id": PERSON_ID },
       creator: { "@id": PERSON_ID },
       url: `${pageUrl}#${id}`,
-      temporalCoverage: copy.period,
       inLanguage,
     };
   });

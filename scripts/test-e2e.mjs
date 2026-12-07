@@ -101,8 +101,8 @@ async function checkStaticHtml(baseUrl) {
         `${tag} ${id} has an authored case study and a real permalink target`
       );
       check(
-        item?.description.includes(dict.projects.cases[id].role) && item?.temporalCoverage === dict.projects.cases[id].period,
-        `${tag} ${id} includes localized contribution and dates`
+        item?.description === `${dict.projects.cases[id].role}. ${dict.projects.cases[id].description}` && !("temporalCoverage" in item),
+        `${tag} ${id} includes the localized contribution without dates`
       );
     }
     check(

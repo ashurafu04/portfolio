@@ -39,7 +39,6 @@ export const en = {
         h3: "MAGMA (Nortis Studio)",
         subtitle: "Proprietary AI Systems & Multi-Agent Orchestration",
         role: "Head of Engineering, MAGMA",
-        period: "January 2026–present",
         description:
           "I lead MAGMA engineering at Nortis Studio, from technical scoping to delivery of company-owned AI systems and multi-agent workflows. Its first model, AE Partner, cut account executives’ time spent on manual tasks by 60%. I designed the Portier/Worker backend, LLM/RAG pipelines, PostgreSQL tenant isolation, immutable audit trails and a zero-PII data lifecycle.",
         alt: "Nortis Studio logo for the MAGMA enterprise AI case study",
@@ -48,7 +47,6 @@ export const en = {
         h3: "CHAMIONG",
         subtitle: "Digital Transformation, ERP Integration & B2B Commerce",
         role: "Full-Stack Engineer, Digital Transformation",
-        period: "November 2025–present",
         description:
           "I drive Chamiong’s digital transformation through business-process automation, Odoo integration and customer-facing platforms. I developed a Next.js B2B commerce platform connected to Odoo through JSON-RPC, delivered to user acceptance testing, and shipped the corporate website in French, English and Arabic, with RTL support and Sanity-managed content.",
         alt: "CHAMIONG logo for the hybrid headless commerce case study",
@@ -57,7 +55,6 @@ export const en = {
         h3: "PREVIZMA",
         subtitle: "Decoupled B2B Sales Intelligence Platform & ML Engine",
         role: "Independent Engineering Project",
-        period: "April 2026–present",
         description:
           "I am developing Previzma to turn industrial B2B sales history into forecasts, operational alerts, and What-If simulations. Java 21, Spring Boot, and PostgreSQL handle the business API and company-scoped access; a separate FastAPI service handles forecasting for an Angular frontend. The MVP uses a statistical baseline by default, with LightGBM evaluated as a gated option.",
         alt: "Previzma Java Spring Boot microservices platform logo",
@@ -66,7 +63,6 @@ export const en = {
         h3: "DXC Technology Morocco",
         subtitle: "Business Intelligence & Business Applications — RUN Teams",
         role: "BI & Business Applications Engineering",
-        period: "July–September 2026",
         description:
           "At DXC Technology Morocco, I worked on competency coverage management for production RUN teams in the Insurance Service Line. My contribution spanned the competency model, operational data pipeline, business-rule validation, Power Apps and Dataverse application layer, and Power BI dashboards. The scope connected source-data maintenance to the indicators used for management decisions.",
         alt: "DXC Technology enterprise systems and BI engineering logo",
@@ -75,7 +71,6 @@ export const en = {
         h3: "Secrétariat Général du Gouvernement (SGG)",
         subtitle: "Public Sector Enterprise ERP & Process Automation",
         role: "ERP Implementation & Process Automation",
-        period: "July–August 2025",
         description:
           "I contributed to an Odoo implementation for the Direction of the Official Printing Office at Morocco’s General Secretariat of the Government. The work covered business analysis, custom Python modules, PostgreSQL, BPMN approval workflows, role-based access, documentation, and knowledge transfer. The ERP scope connected sales, subscriptions, stock, manufacturing, accounting, CRM, and HR processes.",
         alt: "Secrétariat Général du Gouvernement (SGG) ERP architecture logo",
@@ -84,7 +79,6 @@ export const en = {
         h3: "QODEEP",
         subtitle: "Business Systems & Digital Products",
         role: "Independent Engineering",
-        period: "Ongoing",
         description:
           "Qodeep brings together independent work on business systems and digital products. My engineering contributions span backend architecture, ERP integration, applied AI workflows, cloud delivery, and technical documentation.",
         alt: "Qodeep logo for the independent engineering project",

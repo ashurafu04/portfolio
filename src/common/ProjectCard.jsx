@@ -17,7 +17,6 @@ function ProjectCard({
   h3,
   subtitle,
   role,
-  period,
   description,
   logoType = "square",
 }) {
@@ -36,13 +35,7 @@ function ProjectCard({
       </div>
       <h3 id={`${id}-title`}><a className={styles.permalink} href={`#${id}`}>{h3}</a></h3>
       {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
-      <p className={styles.engagement}>
-        <span className={styles.role}>{role}</span>
-        <span className={styles.period}>
-          <span className={styles.separator} aria-hidden="true">·</span>
-          {period}
-        </span>
-      </p>
+      <p className={styles.engagement}>{role}</p>
       {description && <p className={styles.description}>{description}</p>}
     </article>
   );
