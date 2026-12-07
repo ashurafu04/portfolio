@@ -41,7 +41,7 @@ export const fr = {
         role: "Responsable de l’ingénierie, MAGMA",
         period: "Janvier 2026–aujourd’hui",
         description:
-          "Chez Nortis Studio, je dirige l’ingénierie de MAGMA pour transformer le savoir-faire métier en systèmes IA propriétaires, workflows automatisés et architectures multi-agents dont les entreprises gardent la maîtrise. Mon périmètre couvre le cadrage technique, l’architecture et l’implémentation. AE Partner, le premier modèle de MAGMA, a réduit de 60 % le temps consacré aux tâches manuelles par les chargés de clientèle. J’ai conçu le backend d’orchestration Portier/Worker, les pipelines LLM et RAG, l’isolation des tenants PostgreSQL, une piste d’audit immuable et un cycle de vie sans conservation de données personnelles. La recherche documentaire et la validation structurelle contribuent à une exécution traçable et résiliente des workflows concurrents.",
+          "Chez Nortis Studio, je dirige l’ingénierie de MAGMA, du cadrage à la livraison de systèmes IA propriétaires et de workflows multi-agents. Son premier modèle, AE Partner, a réduit de 60 % le temps consacré aux tâches manuelles par les chargés de clientèle. J’ai conçu le backend Portier/Worker, les pipelines LLM/RAG, l’isolation des tenants PostgreSQL, les pistes d’audit immuables et le cycle de vie sans conservation de données personnelles.",
         alt: "Logo Nortis Studio pour l'étude de cas d'IA d'entreprise MAGMA",
       },
       chamiong: {

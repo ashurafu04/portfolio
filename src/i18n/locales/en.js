@@ -41,7 +41,7 @@ export const en = {
         role: "Head of Engineering, MAGMA",
         period: "January 2026–present",
         description:
-          "At Nortis Studio, I lead engineering for MAGMA, turning business know-how into proprietary AI systems, automated workflows and multi-agent architectures that companies own. My responsibilities span technical scoping, architecture and implementation. MAGMA’s first model, AE Partner, reduced the time account executives spend on manual tasks by 60%. I designed the Portier/Worker orchestration backend, LLM and RAG pipelines, PostgreSQL tenant isolation, an immutable audit trail and a zero-PII data lifecycle. Retrieval and structural validation support traceable, resilient execution across concurrent agent workflows.",
+          "I lead MAGMA engineering at Nortis Studio, from technical scoping to delivery of company-owned AI systems and multi-agent workflows. Its first model, AE Partner, cut account executives’ time spent on manual tasks by 60%. I designed the Portier/Worker backend, LLM/RAG pipelines, PostgreSQL tenant isolation, immutable audit trails and a zero-PII data lifecycle.",
         alt: "Nortis Studio logo for the MAGMA enterprise AI case study",
       },
       chamiong: {

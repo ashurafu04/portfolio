@@ -180,8 +180,8 @@
     height: 100vh;
 
     .hero {
-      max-width: 350px;
-      width: 350px;
+      max-width: 280px;
+      width: 280px;
     }
   }
 
@@ -209,8 +209,8 @@
 @media (width >= 1400px) {
   .container {
     .hero {
-      max-width: 400px;
-      width: 400px;
+      max-width: 300px;
+      width: 300px;
     }
   }
 }

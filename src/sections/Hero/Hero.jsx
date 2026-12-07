@@ -30,7 +30,7 @@ function Hero() {
           <source
             type="image/webp"
             srcSet={`${portrait400} 400w, ${portrait800} 800w`}
-            sizes="(min-width: 1400px) 400px, (min-width: 800px) 350px, (min-width: 769px) 200px, 140px"
+            sizes="(min-width: 1400px) 300px, (min-width: 800px) 280px, (min-width: 769px) 200px, 140px"
           />
           <img
             className={styles.hero}
