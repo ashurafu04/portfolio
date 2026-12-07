@@ -17,7 +17,7 @@ export const cases = [
     width: 200,
     height: 200,
     logoType: "square",
-    keywords: "Enterprise AI, B2B Intelligence, Anti-Hallucination Engine, Zero-PII, Multi-tenant Architecture, AI Orchestration",
+    keywords: "Proprietary AI Systems, Multi-Agent Orchestration, AE Partner, Workflow Automation, Zero-PII, Multi-tenant Architecture, LLM, RAG",
   },
   {
     id: "chamiong",
@@ -25,7 +25,7 @@ export const cases = [
     width: 256,
     height: 256,
     logoType: "square",
-    keywords: "Headless Commerce, ERP Decoupling, Odoo, Next.js, Sanity, B2B E-commerce, JSON-RPC",
+    keywords: "Digital Transformation, Workflow Automation, Headless Commerce, ERP Integration, Odoo, Next.js, Sanity, B2B E-commerce, JSON-RPC",
   },
   {
     id: "dxc",

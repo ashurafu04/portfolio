@@ -37,20 +37,20 @@ export const en = {
     cases: {
       magma: {
         h3: "MAGMA (Nortis Studio)",
-        subtitle: "Enterprise AI Orchestration & Anti-Hallucination Engine",
-        role: "Software Engineer, AI & Cloud",
+        subtitle: "Proprietary AI Systems & Multi-Agent Orchestration",
+        role: "Head of Engineering, MAGMA",
         period: "January 2026–present",
         description:
-          "At Nortis Studio, I architected the Portier/Worker model for a B2B intelligence platform coordinating concurrent AI workflows. I designed idempotence rules, PostgreSQL Row Level Security, an immutable audit trail, and a Zero PII data lifecycle. Retrieval pipelines and structural validation help keep operations traceable and tenant-isolated when requests are retried or interrupted.",
+          "At Nortis Studio, I lead engineering for MAGMA, turning business know-how into proprietary AI systems, automated workflows and multi-agent architectures that companies own. My responsibilities span technical scoping, architecture and implementation. MAGMA’s first model, AE Partner, reduced the time account executives spend on manual tasks by 60%. I designed the Portier/Worker orchestration backend, LLM and RAG pipelines, PostgreSQL tenant isolation, an immutable audit trail and a zero-PII data lifecycle. Retrieval and structural validation support traceable, resilient execution across concurrent agent workflows.",
         alt: "Nortis Studio logo for the MAGMA enterprise AI case study",
       },
       chamiong: {
         h3: "CHAMIONG",
-        subtitle: "Headless ERP Decoupling & B2B Commerce",
-        role: "Full Stack Engineer, Headless ERP & B2B",
+        subtitle: "Digital Transformation, ERP Integration & B2B Commerce",
+        role: "Full-Stack Engineer, Digital Transformation",
         period: "November 2025–present",
         description:
-          "I lead the digital decoupling of Chamiong’s public catalogue and B2B experience from its Odoo operational core. A Next.js presentation layer and Sanity-managed content connect through resilient JSON-RPC integrations. The catalogue is indexable, while prices and stock require authentication. French, English, and Arabic support, including RTL, lets the client manage multilingual content and catalogue operations.",
+          "I drive Chamiong’s digital transformation through business-process automation, Odoo integration and customer-facing platforms. I developed a Next.js B2B commerce platform connected to Odoo through JSON-RPC, delivered to user acceptance testing, and shipped the corporate website in French, English and Arabic, with RTL support and Sanity-managed content.",
         alt: "CHAMIONG logo for the hybrid headless commerce case study",
       },
       previzma: {

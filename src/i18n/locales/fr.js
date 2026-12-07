@@ -37,20 +37,20 @@ export const fr = {
     cases: {
       magma: {
         h3: "MAGMA (Nortis Studio)",
-        subtitle: "Orchestration IA d'Entreprise & Moteur Anti-Hallucination",
-        role: "Ingénieur Logiciel, IA & Cloud",
+        subtitle: "Systèmes IA propriétaires & orchestration multi-agents",
+        role: "Responsable de l’ingénierie, MAGMA",
         period: "Janvier 2026–aujourd’hui",
         description:
-          "Chez Nortis Studio, j’ai conçu le modèle Portier/Worker d’une plateforme d’intelligence B2B orchestrant des workflows IA concurrents. J’ai défini les règles d’idempotence, la sécurité par ligne PostgreSQL, une piste d’audit immuable et un cycle de vie Zero PII. Les pipelines de recherche et la validation structurelle contribuent à la traçabilité et à l’isolation des tenants lors des reprises de requêtes.",
+          "Chez Nortis Studio, je dirige l’ingénierie de MAGMA pour transformer le savoir-faire métier en systèmes IA propriétaires, workflows automatisés et architectures multi-agents dont les entreprises gardent la maîtrise. Mon périmètre couvre le cadrage technique, l’architecture et l’implémentation. AE Partner, le premier modèle de MAGMA, a réduit de 60 % le temps consacré aux tâches manuelles par les chargés de clientèle. J’ai conçu le backend d’orchestration Portier/Worker, les pipelines LLM et RAG, l’isolation des tenants PostgreSQL, une piste d’audit immuable et un cycle de vie sans conservation de données personnelles. La recherche documentaire et la validation structurelle contribuent à une exécution traçable et résiliente des workflows concurrents.",
         alt: "Logo Nortis Studio pour l'étude de cas d'IA d'entreprise MAGMA",
       },
       chamiong: {
         h3: "CHAMIONG",
-        subtitle: "Découplage ERP Headless & Commerce B2B",
-        role: "Ingénieur Full Stack, ERP Headless & B2B",
+        subtitle: "Transformation digitale, intégration ERP & commerce B2B",
+        role: "Ingénieur Full Stack, transformation digitale",
         period: "Novembre 2025–aujourd’hui",
         description:
-          "Je pilote le découplage du catalogue public et de l’expérience B2B de Chamiong de son socle opérationnel Odoo. Une couche Next.js et des contenus gérés dans Sanity communiquent via des intégrations JSON-RPC résilientes. Le catalogue est indexable ; prix et stocks nécessitent une authentification. Le français, l’anglais et l’arabe, avec prise en charge RTL, permettent au client de gérer ses contenus et son catalogue multilingues.",
+          "Je pilote la transformation digitale de Chamiong à travers l’automatisation des processus métier, l’intégration Odoo et les plateformes destinées aux clients. J’ai développé une plateforme de commerce B2B Next.js connectée à Odoo via JSON-RPC, livrée en recette utilisateur, et mis en production le site institutionnel en français, anglais et arabe, avec prise en charge RTL et contenus gérés dans Sanity.",
         alt: "Logo CHAMIONG pour l'étude de cas de commerce headless hybride",
       },
       previzma: {
