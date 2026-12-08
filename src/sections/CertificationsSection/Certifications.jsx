@@ -8,6 +8,9 @@ function CertificationCard({ cert, t, compact = false, tabIndex }) {
     cert.issuer,
     cert.platform,
     cert.date,
+  ].filter(Boolean);
+  const accessibleMeta = [
+    ...meta,
     cert.validUntil && `${t.certifications.validUntil} ${cert.validUntil}`,
   ].filter(Boolean);
 
@@ -17,7 +20,7 @@ function CertificationCard({ cert, t, compact = false, tabIndex }) {
       target="_blank"
       rel="noopener noreferrer"
       className={`${styles.card} ${compact ? styles.compact : ""}`}
-      aria-label={`${cert.title} — ${meta.join(", ")}. ${t.certifications.verifyCredential}`}
+      aria-label={`${cert.title} — ${accessibleMeta.join(", ")}. ${t.certifications.verifyCredential}`}
       tabIndex={tabIndex}
     >
       <div className={styles.cardTop}>
@@ -41,7 +44,13 @@ function CertificationCard({ cert, t, compact = false, tabIndex }) {
 
       <h3 className={styles.certTitle}>{cert.title}</h3>
 
-      <p className={styles.certMeta}>{meta.join(" · ")}</p>
+      <p className={styles.certMeta}>
+        {meta.join(" · ")}
+        {cert.validUntil && <>
+          {` · ${t.certifications.validUntil} `}
+          <time className={styles.expiryDate} dateTime={cert.validUntil}>{cert.validUntil}</time>
+        </>}
+      </p>
 
       <p className={styles.certSkills}>{cert.skills}</p>
 
