@@ -34,6 +34,10 @@ export const KNOWS_ABOUT = [
   "Zero-PII Data Compliance",
   "Odoo",
   "SAP S/4HANA",
+  "SAP Joule Studio",
+  "SAP Business Technology Platform",
+  "AI-Assisted Development",
+  "Knowledge Graph Integration",
   "Java",
   "Spring Boot",
   "FastAPI",
@@ -46,4 +50,4 @@ export const KNOWS_ABOUT = [
 // Bump when page content changes; drives ProfilePage.dateModified and
 // sitemap <lastmod>. Not derived from build time, which would claim a
 // content change on every deploy.
-export const CONTENT_UPDATED = "2026-12-07";
+export const CONTENT_UPDATED = "2026-12-08";

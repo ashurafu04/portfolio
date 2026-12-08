@@ -118,7 +118,8 @@ export const en = {
       ],
       erp: [
         "Odoo · Technical & Functional",
-        "SAP S/4HANA · ERP Fundamentals",
+        "SAP S/4HANA",
+        "SAP Joule Studio · SAP BTP",
         "Headless ERP Architecture",
         "REST / JSON-RPC Integration",
         "Business Process Analysis",
@@ -138,6 +139,8 @@ export const en = {
         "Docker · GitHub Actions · CI/CD",
         "AWS Cloud · Linux",
         "LLM / RAG · pgvector",
+        "AI-Assisted Development",
+        "Knowledge Graph Integration",
         "n8n · Workflow Automation",
         "ML Evaluation · LightGBM",
       ],
