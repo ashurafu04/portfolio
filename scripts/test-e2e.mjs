@@ -20,7 +20,7 @@ const PORTRAIT = "/achraf-malki.png";
 const CASE_IDS = ["magma", "chamiong", "dxc", "previzma", "sgg", "qodeep"];
 const PAGES = [
   { path: "/", lang: "en", dict: en, cv: { file: "cv_eng", name: "Achraf-Malki-CV-EN.pdf" } },
-  { path: "/fr/", lang: "fr", dict: fr, cv: { file: "cv_eng", name: "Achraf-Malki-CV-EN.pdf" } },
+  { path: "/fr/", lang: "fr", dict: fr, cv: { file: "cv_fr", name: "Achraf-Malki-CV-FR.pdf" } },
 ];
 const failures = [];
 
@@ -238,14 +238,18 @@ async function checkLanguageSwitch(browser, baseUrl) {
   await checkLocalizedHead(page, "/fr/", fr);
   check((await page.textContent("#hero p")).trim() === fr.hero.role, "[switch] page copy is French");
   check(
-    (await page.$$eval('#hero a[href$=".pdf"]', (links) => links.map((link) => link.getAttribute("href")))).every((href) => href.includes("/cv_eng-")),
-    "[switch] French page retains the latest English CV with explicit language labels"
+    (await page.$$eval('#hero a[href$=".pdf"]', (links) => links.map((link) => link.getAttribute("href")))).every((href) => href.includes("/cv_fr-")),
+    "[switch] both French resume links switch to the French CV"
   );
 
   await page.goBack();
   await page.waitForFunction(() => document.documentElement.lang === "en");
   await checkLocalizedHead(page, "/", en);
   check((await page.textContent("#hero p")).trim() === en.hero.role, "[switch] browser Back restores English");
+  check(
+    (await page.$$eval('#hero a[href$=".pdf"]', (links) => links.map((link) => link.getAttribute("href")))).every((href) => href.includes("/cv_eng-")),
+    "[switch] browser Back restores both English resume links"
+  );
   check(errors.length === 0, `[switch] no console errors${errors.length ? `:\n      ${errors.join("\n      ")}` : ""}`);
 
   await context.close();

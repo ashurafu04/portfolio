@@ -6,18 +6,23 @@ import githubDark from "../../assets/github-dark.svg";
 import linkedinLight from "../../assets/linkedin-light.svg";
 import linkedinDark from "../../assets/linkedin-dark.svg";
 import cvEnglish from "../../assets/cv_eng.pdf";
+import cvFrench from "../../assets/cv_fr.pdf";
 import portrait400 from "../../assets/portrait-400.webp";
 import portrait800 from "../../assets/portrait-800.webp";
 import ThemedImage from "../../common/ThemedImage";
 import { PORTRAIT, PROFILES } from "../../seo/site";
 import { useTranslation } from "../../i18n";
 
-// The latest supplied CV is English. Both pages offer the same reviewed file;
-// French button labels state its language. Vite fingerprints the served URL.
-const cv = { url: cvEnglish, fileName: "Achraf-Malki-CV-EN.pdf" };
+// Match the URL-backed locale during prerendering and client navigation.
+// Vite fingerprints each PDF so updated files invalidate cached versions.
+const resumes = {
+  en: { url: cvEnglish, fileName: "Achraf-Malki-CV-EN.pdf" },
+  fr: { url: cvFrench, fileName: "Achraf-Malki-CV-FR.pdf" },
+};
 
 function Hero() {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
+  const cv = resumes[language];
 
   return (
     <section id="hero" className={styles.container}>

@@ -19,8 +19,8 @@ export const fr = {
     tagline: "Systèmes Backend · ERP & CRM · Intégration Cloud & IA",
     description:
       "Je suis Achraf Malki, ingénieur logiciel et consultant IT basé à Rabat, au Maroc. Je transforme les besoins métier en solutions ERP et CRM, de l’analyse des processus à la livraison. Mon travail associe intégration Odoo, systèmes backend Java / Spring Boot, infrastructure cloud et IA appliquée.",
-    viewResume: "Voir CV (EN)",
-    downloadResume: "Télécharger (EN)",
+    viewResume: "Voir le CV",
+    downloadResume: "Télécharger le CV",
     portraitAlt: "Portrait d'Achraf Malki",
     xAria: "Achraf Malki sur X",
     githubAria: "Achraf Malki sur GitHub",
