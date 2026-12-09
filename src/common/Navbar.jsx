@@ -18,6 +18,7 @@ function Navbar() {
   const hideTimerRef = useRef(null);
   const isNavClickRef = useRef(false);
   const navClickTimeoutRef = useRef(null);
+  const scrollHandlerRef = useRef(null);
   const { theme, toggleTheme } = useTheme();
   const { t } = useTranslation();
 
@@ -92,14 +93,21 @@ function Navbar() {
       }
     };
 
+    scrollHandlerRef.current = handleScroll;
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
     return () => {
       window.removeEventListener("scroll", handleScroll);
+      scrollHandlerRef.current = null;
       if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
-      if (navClickTimeoutRef.current) clearTimeout(navClickTimeoutRef.current);
     };
   }, [isHovered, isMenuOpen]);
+
+  // The animation lock outlives hover/menu changes. Cancelling its timer
+  // when those change would leave isNavClickRef permanently true.
+  useEffect(() => () => {
+    if (navClickTimeoutRef.current) clearTimeout(navClickTimeoutRef.current);
+  }, []);
 
   // Reveal navbar if mouse moves near the top edge of the viewport
   useEffect(() => {
@@ -165,6 +173,8 @@ function Navbar() {
     // Lock scrollspy from overriding during the smooth scroll animation
     navClickTimeoutRef.current = setTimeout(() => {
       isNavClickRef.current = false;
+      // Reconcile even if scrolling stopped (or was interrupted) while locked.
+      scrollHandlerRef.current?.();
     }, 850);
   };
 

@@ -312,6 +312,51 @@ async function checkCasePermalinks(browser, baseUrl) {
   await context.close();
 }
 
+async function checkScrollspy(browser, baseUrl) {
+  for (const { path, dict } of PAGES) {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce" });
+    const page = await context.newPage();
+    await page.goto(new URL(path, baseUrl).href, { waitUntil: "networkidle" });
+    await page.locator('nav [class*="desktopNav"] a[href="#certifications"]').click();
+    // Leaving the dock recreates the visibility effect. It must not leave
+    // the click animation lock permanently enabled.
+    await page.mouse.move(10, 450);
+    await page.waitForTimeout(950);
+    for (const id of ["skills", "projects", "contact", "hero"]) {
+      await page.locator(`#${id}`).evaluate((section) => {
+        window.scrollTo({ top: window.scrollY + section.getBoundingClientRect().top - 100, behavior: "instant" });
+      });
+      const updated = await page.waitForFunction(
+        (sectionId) => document.querySelector('nav [class*="desktopNav"] a[aria-current="page"]')?.getAttribute("href") === `#${sectionId}`,
+        id,
+        { timeout: 2000 }
+      ).then(() => true, () => false);
+      check(updated, `[scrollspy ${path}] manual scroll updates the active link to ${id} after leaving the dock`);
+      check(new URL(page.url()).hash === "#certifications", `[scrollspy ${path}] manual scroll preserves the explicit navigation hash`);
+    }
+    await context.close();
+
+    const mobileContext = await browser.newContext({ viewport: { width: 375, height: 812 }, reducedMotion: "reduce" });
+    const mobile = await mobileContext.newPage();
+    await mobile.goto(new URL(path, baseUrl).href, { waitUntil: "networkidle" });
+    await mobile.getByRole("button", { name: dict.nav.openMenu, exact: true }).click();
+    await mobile.locator('nav [class*="mobileDrawer"] a[href="#certifications"]').click();
+    // Stop in a different section before the click animation lock expires.
+    await mobile.locator("#skills").evaluate((section) => {
+      window.scrollTo({ top: window.scrollY + section.getBoundingClientRect().top - 100, behavior: "instant" });
+    });
+    const reconciled = await mobile.waitForFunction(
+      () => document.querySelector('nav [class*="mobileDrawer"] a[aria-current="page"]')?.getAttribute("href") === "#skills",
+      null,
+      { timeout: 2000 }
+    ).then(() => true, () => false);
+    check(reconciled, `[scrollspy mobile ${path}] closing the menu and interrupting navigation reconciles the active section`);
+    check(await mobile.locator('#primary-navigation').getAttribute("aria-hidden") === "true", `[scrollspy mobile ${path}] navigation still closes the drawer`);
+    check(new URL(mobile.url()).hash === "#certifications", `[scrollspy mobile ${path}] scrolling does not rewrite the navigation hash`);
+    await mobileContext.close();
+  }
+}
+
 // Text colour is blended with the element's opacity before measuring, so
 // de-emphasised text is judged by what is actually painted.
 const CONTRAST_TARGETS = {
@@ -464,6 +509,7 @@ try {
   await checkMobileHero(browser, baseUrl);
   await checkLanguageSwitch(browser, baseUrl);
   await checkCasePermalinks(browser, baseUrl);
+  await checkScrollspy(browser, baseUrl);
   await checkContrast(browser, baseUrl);
   await checkSections(browser, baseUrl);
   await checkWithoutJavaScript(browser, baseUrl);
